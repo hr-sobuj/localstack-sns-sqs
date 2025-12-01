@@ -1,0 +1,24 @@
+version: "3.9"
+
+services:
+  localstack:
+    build: .
+    container_name: maira-localstack
+    ports:
+      - "4566:4566"
+    environment:
+      - SERVICES=sqs,sns
+      - DEBUG=1
+      - DATA_DIR=/tmp/localstack/data
+      - DEFAULT_REGION=ap-northeast-1
+    networks:
+      - gigalogy-dev
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:4566/_localstack/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+
+networks:
+  gigalogy-dev:
+    external: true
